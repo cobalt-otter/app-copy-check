@@ -10,6 +10,7 @@
 
 ```sh
 make
+.build/app-copy-check --help
 .build/app-copy-check --app "/System/Applications/TextEdit.app"
 .build/app-copy-check --id com.apple.TextEdit --json
 ```
@@ -53,6 +54,6 @@ Default: /Applications/Editor.app
 
 `--json` 输出一个对象，包含 `bundleID`、`copies`、`running`、`spotlight`、`findings` 和 `limits`。在 `copies[].sources` 中查找 `default`。候选状态 `verified`、`unavailable`、`idMismatch` 分别表示标识匹配、无法核实、标识不符。未知的可选字段会省略。脚本可按 `findings[].code` 筛选。
 
-退出码 **0** 表示已生成报告，可能没有匹配项或只有部分证据。**2** 表示参数无效或指定的应用无法读取。**1** 表示生成报告出错。运行 `make test` 可检查构建和命令行入口。
+退出码 **0** 表示已生成报告，可能没有匹配项或只有部分证据。**2** 表示参数无效或指定的应用无法读取。请参考标准错误中的提示，路径含空格时用引号括起整个路径。**1** 表示编码失败或检测到输出写入失败。写入中断时文件可能不完整，使用重定向的 JSON 前请先检查退出码。运行 `make test` 可检查构建和命令行入口。
 
 [MIT 许可证](LICENSE)

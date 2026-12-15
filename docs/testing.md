@@ -6,6 +6,18 @@ Checked on 2026-12-12 using **macOS 27.2.1 (26B131), arm64, Apple Swift 6.4.2, S
 
 ## Repeatable checks
 
+The CLI revision was compared locally with `ae5210f` on the same Mac. Both builds passed their own `make test` suites. The revision reused the local Swift module cache.
+
+| Same input to each compiled CLI | Baseline | Revision |
+| --- | --- | --- |
+| First 21 invalid invocations in `Tests/cli.sh`, checking for a specific recovery hint, exit 2, empty stdout and no fixture marker on stderr | 1 of 21 passed | 21 of 21 passed |
+| Read-only output descriptor for help, text and JSON | All three exited 0 without a diagnostic | All three exited 1 with a diagnostic and left the sink unchanged |
+| SIGINT during synthetic app discovery | No report bytes emitted | No report bytes emitted |
+
+Both interruption checks preserved the synthetic plist's hash and modification time. These checks do not cover a signal during output or a broken pipe. On the first desktop recheck Spotlight was unavailable for TextEdit and the strict source check failed. A paired rerun returned matching versions and sources for TextEdit and both Finder spellings on both builds.
+
+The revision changes argument handling and output errors only. Known limitations remain. Synthetic probes found that whitespace, build placeholders and excessively long version strings can appear as real evidence. Ambiguous helper fields may be misread. Multiple process lookups still have individual timeouts without a shared deadline. No speedup is claimed.
+
 Run from a fresh copy of the source.
 
 ```sh

@@ -10,6 +10,7 @@ Use macOS 12 or later with Xcode Command Line Tools providing Swift 5.7 or newer
 
 ```sh
 make
+.build/app-copy-check --help
 .build/app-copy-check --app "/System/Applications/TextEdit.app"
 .build/app-copy-check --id com.apple.TextEdit --json
 ```
@@ -53,6 +54,6 @@ Use the exact ID spelling if you can. The tool also checks spellings from verifi
 
 `--json` writes one object with `bundleID`, `copies`, `running`, `spotlight`, `findings` and `limits`. Check `copies[].sources` for `default`. Each candidate has a `status` of `verified`, `unavailable` or `idMismatch`. Optional values such as `running[].reportedVersion` are omitted when unknown. Use `findings[].code` for automation.
 
-Exit **0** means a report was produced, including empty or partial results. Exit **2** means invalid input or an unreadable selected app. Exit **1** means a reporting error. Run `make test` to check the build and CLI.
+Exit **0** means a report was produced, including empty or partial results. Exit **2** means invalid input or an unreadable selected app. Check the hint on standard error and quote paths that contain spaces. Exit **1** covers encoding and detected output write errors. Check the exit status before using redirected JSON. An interrupted write can leave a partial file. Run `make test` to check the build and CLI.
 
 [MIT license](LICENSE)
