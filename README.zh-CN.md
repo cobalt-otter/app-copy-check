@@ -45,6 +45,7 @@ Default: /Applications/Editor.app
 
 - `selected` 是指定路径。系统分别提供 `registered` 候选和 `default` 默认项。`spotlight` 来自按标识精确查询的索引，`running` 来自匹配该标识的运行记录。工具不会遍历整块磁盘。
 - 每个候选路径都要核对 `Contents/Info.plist`。磁盘上的显示版本取自 `CFBundleShortVersionString`，构建号取自 `CFBundleVersion`。`verified` 只说明标识匹配，无法证明签名可信、应用能启动或版本最新。
+- 版本和构建号会去掉首尾空白。空白字段或包含 `$(CURRENT_PROJECT_VERSION)` 等未展开构建变量的字段按未知处理。
 - 对匹配的进程只向 `lsappinfo` 请求版本、bundle ID 和进程号。版本字段可能是构建号。记录不全或有歧义时会显示未知。运行记录无法验证内存里的代码。
 - 工具不会注册、修改、移动、启动或退出应用，不上传报告，也不读取其他进程的命令行、浏览器状态、凭证或账号信息。分享报告前请遮掉个人路径和进程号。
 

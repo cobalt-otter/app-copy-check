@@ -6,6 +6,15 @@ func validID(_ value: String) -> Bool {
                     options: .regularExpression) != nil
 }
 
+// Compare disk and launch records using the same rules for missing evidence.
+func versionField(_ raw: String?) -> String? {
+    guard let value = raw?.trimmingCharacters(in: .whitespacesAndNewlines),
+          !value.isEmpty,
+          value.range(of: #"\$(?:\([^)]+\)|\{[^}]+\})"#, options: .regularExpression) == nil
+    else { return nil }
+    return value
+}
+
 struct BundleInfo {
     let id: String
     let version: String?
@@ -33,8 +42,7 @@ struct BundleInfo {
                     as? [String: Any],
               let id = plist["CFBundleIdentifier"] as? String, validID(id) else { return nil }
         func field(_ key: String) -> String? {
-            guard let value = plist[key] as? String, !value.isEmpty else { return nil }
-            return value
+            versionField(plist[key] as? String)
         }
         return BundleInfo(id: id, version: field("CFBundleShortVersionString"),
                           build: field("CFBundleVersion"))

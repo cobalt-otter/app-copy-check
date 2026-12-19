@@ -42,7 +42,7 @@ func runningVersion(_ text: String, id: String, pid: Int32) -> String? {
     }
     guard pid > 0, unique(#"(?:^|\s)bundleID\s*=\s*"([^"\r\n]+)"(?=\s|$)"#)?.caseInsensitiveCompare(id) == .orderedSame,
           unique(#"(?:^|\s)pid\s*=\s*(\d+)(?=\s|$)"#) == String(pid) else { return nil }
-    return unique(#"(?:^|\s)Version\s*=\s*"([^"\r\n]+)"(?=\s|$)"#)
+    return versionField(unique(#"(?:^|\s)Version\s*=\s*"([^"\r\n]+)"(?=\s|$)"#))
 }
 
 func discover(id: String, selected: URL?) -> Report {

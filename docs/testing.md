@@ -16,7 +16,7 @@ The CLI revision was compared locally with `ae5210f` on the same Mac. Both build
 
 Both interruption checks preserved the synthetic plist's hash and modification time. These checks do not cover a signal during output or a broken pipe. On the first desktop recheck Spotlight was unavailable for TextEdit and the strict source check failed. A paired rerun returned matching versions and sources for TextEdit and both Finder spellings on both builds.
 
-The revision changes argument handling and output errors only. Known limitations remain. Synthetic probes found that whitespace, build placeholders and excessively long version strings can appear as real evidence. Ambiguous helper fields may be misread. Multiple process lookups still have individual timeouts without a shared deadline. No speedup is claimed.
+The comparison above covers argument handling and output errors. Current tests also cover whitespace and unresolved build settings in both plist and launch versions. Excessively long version strings can still appear as real evidence. Ambiguous helper fields may be misread. Multiple process lookups still have individual timeouts without a shared deadline. No speedup is claimed.
 
 Run from a fresh copy of the source.
 

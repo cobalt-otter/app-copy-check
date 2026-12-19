@@ -103,6 +103,22 @@ precondition(incomplete.copies.first?.status == "verified")
 precondition(incomplete.copies.first?.version == nil && incomplete.copies.first?.build == "123")
 precondition(incomplete.findings.isEmpty)
 
+// An unresolved build setting or blank field cannot establish a mismatch.
+let unfinished = try fixture("Unfinished", " \t ", "$(CURRENT_PROJECT_VERSION)")
+let padded = try fixture("Padded", " 2.0\n", " 200 ")
+let unknown = collectReport(id: id, paths: [(current, .registered), (unfinished, .registered),
+                                             (padded, .registered)], indexed: true,
+                            runningApps: { _ in [(Int32(47), unfinished)] }, versionForPID: { _ in "100" })
+precondition(unknown.copies.allSatisfy { $0.status == "verified" })
+precondition(unknown.copies.filter { $0.version == nil && $0.build == nil }.count == 1)
+precondition(unknown.findings.isEmpty)
+for invalid in ["  ", "${MARKETING_VERSION}", "1.$(BUILD_NUMBER)"] {
+    precondition(runningVersion(raw.replacingOccurrences(of: "317.4.2", with: invalid),
+                                id: id, pid: 73421) == nil)
+}
+precondition(runningVersion(raw.replacingOccurrences(of: "317.4.2", with: " 317.4.2 "),
+                            id: id, pid: 73421) == "317.4.2")
+
 // Even if disk discovery found nothing, still query the supplied ID.
 let runningOnly = collectReport(id: id, paths: [], indexed: false, runningApps: { spelling in
     precondition(spelling == id)

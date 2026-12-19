@@ -45,6 +45,7 @@ The updated copy is the default. The current instance comes from a mounted volum
 
 - `selected` is your path. `registered` and `default` come from separate NSWorkspace queries. `spotlight` comes from an exact bundle ID query. `running` comes from matching NSRunningApplication records. No full-disk scan is performed.
 - For each candidate the tool checks the ID in `Contents/Info.plist`. Disk version and build are [CFBundleShortVersionString](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleshortversionstring) and [CFBundleVersion](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleversion). A verified match only establishes ID agreement. It says nothing about code signing, launchability or which version is newest.
+- Version and build fields are trimmed. Blank fields and unresolved build settings such as `$(CURRENT_PROJECT_VERSION)` count as unknown.
 - For a matching PID, the tool requests only version, bundle ID and PID from `lsappinfo`. Its version may be a build number. Missing or ambiguous evidence stays unknown. A launch record cannot verify the bytes in memory.
 - The CLI does not register, modify, move, launch or quit apps. It sends no reports and reads no other process’s command line, browser state, credentials or account data. Reports contain local paths and PIDs. Redact them before sharing.
 
