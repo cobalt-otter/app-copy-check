@@ -57,4 +57,6 @@ Use the exact ID spelling if you can. The tool also checks spellings from verifi
 
 Exit **0** means a report was produced, including empty or partial results. Exit **2** means invalid input or an unreadable selected app. Check the hint on standard error and quote paths that contain spaces. Exit **1** covers encoding and detected output write errors. Check the exit status before using redirected JSON. An interrupted write can leave a partial file. Run `make test` to check the build and CLI.
 
-[MIT license](LICENSE)
+[MITNC-1.0](LICENSE)
+
+本分支中本项目有权授权的原创材料使用 [MITNC-1.0](LICENSE)。已发布的旧版、第三方组件和单独标注许可的快照，均保留各自的原许可。
